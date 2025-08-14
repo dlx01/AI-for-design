@@ -1,0 +1,193 @@
+<mujoco model="Assem2for_urdf">
+    <compiler angle="radian" meshdir="../meshes/" />
+    <size njmax="500" nconmax="100" />
+    <option gravity="0 0 -9.81"/>
+
+    <asset>
+        <mesh name="base_link" file="base_link.STL" />
+        <mesh name="jilun_right" file="jilun_right.STL" />
+        <mesh name="chilun_1" file="chilun_1.STL" />
+        <mesh name="link_FA_1" file="link_FA_1.STL" />
+        <mesh name="link_AB_1" file="link_AB_1.STL" />
+        <mesh name="link_BG_1" file="link_BG_1.STL" />
+        <mesh name="link_FD_1" file="link_FD_1.STL" />
+        <mesh name="link_DC_1" file="link_DC_1.STL" />
+        <mesh name="link_DE_1" file="link_DE_1.STL" />
+        <mesh name="link_EH_1" file="link_EH_1.STL" />
+        <mesh name="foot_link_1" file="foot_link_1.STL" />
+        <mesh name="link_TK" file="link_TK.STL" />
+        <mesh name="jilun_left" file="jilun_left.STL" />
+        <mesh name="chilun_2" file="chilun_2.STL" />
+        <mesh name="link_FA_2" file="link_FA_2.STL" />
+        <mesh name="link_AB_2" file="link_AB_2.STL" />
+        <mesh name="link_BG_2" file="link_BG_2.STL" />
+        <mesh name="link_FD_2" file="link_FD_2.STL" />
+        <mesh name="link_DC_2" file="link_DC_2.STL" />
+        <mesh name="link_DE_2" file="link_DE_2.STL" />
+        <mesh name="link_EH_2" file="link_EH_2.STL" />
+        <mesh name="foot_link_2" file="foot_link_2.STL" />
+        <mesh name="rotor_1" file="rotor_1.STL" />
+        <mesh name="rotor_2" file="rotor_2.STL" />
+    </asset>
+
+    <worldbody>
+        <!-- Base visuals -->
+        <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.792157 0.819608 0.933333 1" mesh="base_link" />
+        <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="base_link" />
+
+        <!-- Static wheels visuals -->
+        <geom pos="-0.0644816 0.1228 0.0171892" quat="0.284852 0.284852 0.647193 -0.647193" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.792157 0.819608 0.933333 1" mesh="jilun_right" />
+        <geom pos="-0.0644816 0.1228 0.0171892" quat="0.284852 0.284852 0.647193 -0.647193" type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="jilun_right" />
+        <geom pos="-0.0644816 -0.005 0.0171892" quat="-0.284852 0.284852 -0.647193 -0.647193" type="mesh" contype="0" conaffinity="0" group="1" rgba="0.792157 0.819608 0.933333 1" mesh="jilun_left" />
+        <geom pos="-0.0644816 -0.005 0.0171892" quat="-0.284852 0.284852 -0.647193 -0.647193" type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="jilun_left" />
+
+        <!-- Rotor bodies with actuated hinge joints -->
+        <body name="rotor_1" pos="-0.1567 0.061653 0.043589">
+            <joint name="rotor_1" axis="0 0 1" />
+            <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.992157 0.717647 0.32549 1" mesh="rotor_1" />
+            <geom type="mesh" rgba="0.992157 0.717647 0.32549 1" mesh="rotor_1" />
+        </body>
+
+        <body name="rotor_2" pos="0.0681262 0.0603812 0.0316892" quat="0.707107 0.707107 0 0">
+            <joint name="rotor_2" axis="0 0 1" />
+            <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="1 1 1 1" mesh="rotor_2" />
+            <geom type="mesh" rgba="1 1 1 1" mesh="rotor_2" />
+        </body>
+
+        <!-- Chilun 1 side -->
+        <body name="chilun_1" pos="-0.0644816 0.1228 0.0171892" quat="0.195547 0.195547 0.67953 -0.67953">
+            <inertial pos="0.0327271 0.0831059 -0.0126617" quat="0.643298 0.279005 -0.641778 0.310556" mass="0.0146222" diaginertia="8.26642e-05 7.35197e-05 9.58303e-06" />
+            <joint name="joint_chilun_1" pos="0 0 0" axis="0 0 1" />
+            <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.792157 0.819608 0.933333 1" mesh="chilun_1" />
+            <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="chilun_1" />
+
+            <!-- Split passive link bodies (hinge about local Z) -->
+            <body name="link_FA_1_body" pos="-0.0227563 0.0253514 -0.008" quat="0.691059 -0.691059 0.14979 -0.14979">
+                <joint name="joint_link_FA_1" axis="0 0 1" damping="0.001" />
+                <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.792157 0.819608 0.933333 1" mesh="link_FA_1" mass="0.003" />
+                <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="link_FA_1" mass="0.003" />
+            </body>
+
+            <body name="link_AB_1_body" pos="-0.033785 0.0610182 -0.0045" quat="0.380676 -0.380676 0.595891 -0.595891">
+                <joint name="joint_link_AB_1" axis="0 0 1" damping="0.001" />
+                <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.792157 0.819608 0.933333 1" mesh="link_AB_1" mass="0.003" />
+                <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="link_AB_1" mass="0.003" />
+            </body>
+
+            <body name="link_BG_1_body" pos="0.0460438 0.122694 -0.008" quat="0.685956 -0.685957 -0.171654 0.171649">
+                <joint name="joint_link_BG_1" axis="0 0 1" damping="0.001" />
+                <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.792157 0.819608 0.933333 1" mesh="link_BG_1" mass="0.003" />
+                <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="link_BG_1" mass="0.003" />
+            </body>
+
+            <body name="link_FD_1_body" pos="0.0132819 0.0429552 -0.0115" quat="0.377776 -0.377776 0.597733 -0.597733">
+                <joint name="joint_link_FD_1" axis="0 0 1" damping="0.001" />
+                <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.792157 0.819608 0.933333 1" mesh="link_FD_1" mass="0.003" />
+                <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="link_FD_1" mass="0.003" />
+            </body>
+
+            <body name="link_DC_1_body" pos="0.0196313 0.0879005 -0.0045" quat="-0.394401 0.394401 0.586897 -0.586897">
+                <joint name="joint_link_DC_1" axis="0 0 1" damping="0.001" />
+                <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.79216 0.81961 0.93333 1" mesh="link_DC_1" mass="0.003" />
+                <geom type="mesh" rgba="0.79216 0.81961 0.93333 1" mesh="link_DC_1" mass="0.003" />
+            </body>
+
+            <body name="link_DE_1_body" pos="0.0756609 0.095699 -0.008" quat="0.687873 -0.687873 -0.163803 0.163803">
+                <joint name="joint_link_DE_1" axis="0 0 1" damping="0.001" />
+                <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.792157 0.819608 0.933333 1" mesh="link_DE_1" mass="0.003" />
+                <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="link_DE_1" mass="0.003" />
+            </body>
+
+            <body name="link_EH_1_body" pos="0.110165 0.173516 -0.006" quat="0.428566 -0.428566 -0.562433 0.562433">
+                <joint name="joint_link_EH_1" axis="0 0 1" damping="0.001" />
+                <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.79216 0.81961 0.93333 1" mesh="link_EH_1" mass="0.003" />
+                <geom type="mesh" rgba="0.79216 0.81961 0.93333 1" mesh="link_EH_1" mass="0.003" />
+            </body>
+
+            <!-- Existing actuated foot link -->
+            <body name="foot_link_1" pos="0.0980929 0.217386 -0.006" quat="-1.39523e-06 -0.966041 0.258388 -2.33115e-06">
+                <inertial pos="0.0241979 -0.00295432 0.0072025" quat="0.503218 0.503278 0.4967 0.496762" mass="0.0077986" diaginertia="4.90948e-06 3.74277e-06 1.326e-06" />
+                <joint name="joint_foot_1" pos="0 0 0" axis="0 0 1" />
+                <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.792157 0.819608 0.933333 1" mesh="foot_link_1" />
+                <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="foot_link_1" />
+            </body>
+        </body>
+
+        <!-- Slider body -->
+        <body name="link_TK" pos="-0.0328246 0.06 -0.0133108" quat="0.5 0.5 -0.5 -0.5">
+            <inertial pos="0.000213354 0.000705935 0.0112544" quat="0.707017 0.00344662 -0.00347665 0.70718" mass="0.00519322" diaginertia="5.01743e-06 3.68576e-06 1.40897e-06" />
+            <joint name="joint_TK" pos="0 0 0" axis="0 0 1" type="slide" />
+            <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.792157 0.819608 0.933333 1" mesh="link_TK" />
+            <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="link_TK" />
+        </body>
+
+        <!-- Chilun 2 side -->
+        <body name="chilun_2" pos="-0.0644816 -0.005 0.0171892" quat="-0.682359 0.682359 0.185434 0.185434">
+            <inertial pos="-0.0298037 0.0843039 -0.0125411" quat="0.339408 0.641184 -0.275166 0.630848" mass="0.0146221" diaginertia="8.26916e-05 7.34158e-05 9.54958e-06" />
+            <joint name="joint_chilun_2" pos="0 0 0" axis="0 0 -1" />
+            <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.792157 0.819608 0.933333 1" mesh="chilun_2" />
+            <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="chilun_2" />
+
+            <!-- Split passive link bodies (hinge about local Z) -->
+            <body name="link_FA_2_body" pos="0.0231685 0.0243927 -0.015" quat="0.135334 0.135334 -0.694035 -0.694035">
+                <joint name="joint_link_FA_2" axis="0 0 1" damping="0.001" />
+                <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.792157 0.819608 0.933333 1" mesh="link_FA_2" mass="0.003" />
+                <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="link_FA_2" mass="0.003" />
+            </body>
+
+            <body name="link_AB_2_body" pos="0.0357324 0.0595918 -0.0185" quat="0.587379 0.587379 -0.393683 -0.393683">
+                <joint name="joint_link_AB_2" axis="0 0 1" damping="0.001" />
+                <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.792157 0.819608 0.933333 1" mesh="link_AB_2" mass="0.003" />
+                <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="link_AB_2" mass="0.003" />
+            </body>
+
+            <body name="link_BG_2_body" pos="-0.0415138 0.124366 -0.015" quat="-0.1849 -0.184896 -0.682504 -0.682505">
+                <joint name="joint_link_BG_2" axis="0 0 1" damping="0.001" />
+                <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.792157 0.819608 0.933333 1" mesh="link_BG_2" mass="0.003" />
+                <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="link_BG_2" mass="0.003" />
+            </body>
+
+            <body name="link_FD_2_body" pos="-0.0121226 0.0434771 -0.0115" quat="0.589848 0.589848 -0.389973 -0.389973">
+                <joint name="joint_link_FD_2" axis="0 0 1" damping="0.001" />
+                <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.792157 0.819608 0.933333 1" mesh="link_FD_2" mass="0.003" />
+                <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="link_FD_2" mass="0.003" />
+            </body>
+
+            <body name="link_DC_2_body" pos="-0.0165648 0.088619 -0.0185" quat="0.595514 0.595515 0.381262 0.381266">
+                <joint name="joint_link_DC_2" axis="0 0 1" damping="0.001" />
+                <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.792157 0.819608 0.933333 1" mesh="link_DC_2" mass="0.003" />
+                <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="link_DC_2" mass="0.003" />
+            </body>
+
+            <body name="link_DE_2_body" pos="-0.0723531 0.0986117 -0.015" quat="-0.176996 -0.176996 -0.684597 -0.684597">
+                <joint name="joint_link_DE_2" axis="0 0 1" damping="0.001" />
+                <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.792157 0.819608 0.933333 1" mesh="link_DE_2" mass="0.003" />
+                <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="link_DE_2" mass="0.003" />
+            </body>
+
+            <body name="link_EH_2_body" pos="-0.103547 0.177604 -0.017" quat="-0.571736 -0.571736 -0.416074 -0.416074">
+                <joint name="joint_link_EH_2" axis="0 0 1" damping="0.001" />
+                <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.792157 0.819608 0.933333 1" mesh="link_EH_2" mass="0.003" />
+                <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="link_EH_2" mass="0.003" />
+            </body>
+
+            <!-- Existing actuated foot link -->
+            <body name="foot_link_2" pos="-0.0895543 0.220899 -0.017" quat="1.7826e-06 -0.970596 -0.240713 4.42094e-07">
+                <inertial pos="-0.0241979 -0.00295432 0.000191446" quat="0.496762 0.4967 0.503278 0.503218" mass="0.0077986" diaginertia="4.90948e-06 3.74277e-06 1.326e-06" />
+                <joint name="joint_foot_2" pos="0 0 0" axis="0 0 -1" />
+                <geom type="mesh" contype="0" conaffinity="0" group="1" rgba="0.792157 0.819608 0.933333 1" mesh="foot_link_2" />
+                <geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="foot_link_2" />
+            </body>
+        </body>
+    </worldbody>
+
+    <actuator>
+        <motor name="act_joint_chilun_1" joint="joint_chilun_1" gear="1" ctrlrange="-5 5" />
+        <motor name="act_joint_foot_1" joint="joint_foot_1" gear="1" ctrlrange="-5 5" />
+        <motor name="act_joint_TK" joint="joint_TK" gear="1" ctrlrange="-50 50" />
+        <motor name="act_joint_chilun_2" joint="joint_chilun_2" gear="1" ctrlrange="-5 5" />
+        <motor name="act_joint_foot_2" joint="joint_foot_2" gear="1" ctrlrange="-5 5" />
+        <motor name="act_rotor_1" joint="rotor_1" gear="1" ctrlrange="-5 5" />
+        <motor name="act_rotor_2" joint="rotor_2" gear="1" ctrlrange="-5 5" />
+    </actuator>
+</mujoco>
